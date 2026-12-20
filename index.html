@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sayla</title>
+<meta name="claude:search" content="Sayla متجر ملابس إلكتروني فخم بألوان عاجية وسوداء: صور ملابس حقيقية مقصوصة بتلف بشكل ثلاثي الأبعاد مع السكرول وبتتبع الماوس وبيتغير شكلها ولونها بين تيشيرت وهودي وفستان وجاكيت. تصفّح التصنيفات والمنتجات، فلتر وابحث، أضف للسلة والمفضلة، قيّم بعد تسجيل الدخول، واطلب عبر واتساب. فيه لوحة تحكم للأدمن.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="cursor" id="cur" aria-hidden="true"><span id="curTxt"></span></div>
+<div class="cursor-dot" id="curDot" aria-hidden="true"></div>
+<div class="progress" id="prog" aria-hidden="true"></div>
+
+<header class="top" id="top">
+  <div class="wrap top-in">
+    <a href="#" class="logo" id="logo">Sayla</a>
+    <label class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="q" type="search" placeholder="ابحث عن قطعة..." aria-label="بحث">
+    </label>
+    <nav class="icons">
+      <button class="ic" id="btnFav" aria-label="المفضلة">
+        <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+        <b id="favCount" hidden>0</b>
+      </button>
+      <button class="ic" id="btnUser" aria-label="حسابي">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg>
+        <span id="userName" class="uname"></span>
+      </button>
+      <button class="ic" id="btnCart" aria-label="السلة">
+        <svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <b id="cartCount" hidden>0</b>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="shop">
+  <section class="hero" id="hero">
+    <div class="hero-stage" id="heroStage">
+      <div class="glow" id="glow" aria-hidden="true"></div>
+      <canvas id="gl" aria-hidden="true"></canvas>
+      <div class="hero-fallback" id="heroFallback" aria-hidden="true"></div>
+      <div class="wrap hero-in">
+        <div class="hero-txt">
+          <h1 id="heroTitle" class="brand">Sayla</h1>
+          <p id="heroTag" class="split"></p>
+          <div class="hero-act">
+            <a href="#products" class="btn mag" id="shopNow">تسوّق الآن</a>
+            <button class="btn ghost mag" id="heroSale">العروض</button>
+          </div>
+        </div>
+        <div class="stages" id="stages">
+          <div class="stage on" data-img="images/hero-tee-black.webp" data-color="#6f665c" data-cat="tshirts">
+            <h2>تيشيرتات</h2><p>قطن ناعم بقصّات مريحة لكل يوم.</p>
+            <button class="link" data-cat="tshirts">شوف التيشيرتات</button>
+          </div>
+          <div class="stage" data-img="images/hero-hoodie-grey.webp" data-color="#8c8d91" data-cat="hoodies">
+            <h2>هوديز</h2><p>مبطّنة ودافية لأبرد الأيام.</p>
+            <button class="link" data-cat="hoodies">شوف الهوديز</button>
+          </div>
+          <div class="stage" data-img="images/hero-dress-maxi.webp" data-color="#c8102e" data-cat="dresses">
+            <h2>فساتين</h2><p>ساتان وقطن بألوان بتلفت النظر.</p>
+            <button class="link" data-cat="dresses">شوف الفساتين</button>
+          </div>
+          <div class="stage" data-img="images/hero-coat-camel.webp" data-color="#b88a56" data-cat="jackets">
+            <h2>جاكيتات ومعاطف</h2><p>الطبقة الأخيرة اللي بتكمّل اللوك.</p>
+            <button class="link" data-cat="jackets">شوف الجاكيتات</button>
+          </div>
+        </div>
+        <div class="dots" id="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+        <div class="hint" id="hint">انزل لتشوف المجموعة<span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="mq" id="mq"></div></div>
+
+  <section class="wrap cats-sec">
+    <div class="sec-head rv"><h2 class="split">تسوّق حسب التصنيف</h2></div>
+    <div class="cats scroll" id="cats"></div>
+  </section>
+
+  <section class="wrap" id="products">
+    <div class="bar">
+      <h2 id="listTitle">كل المنتجات</h2>
+      <div class="filters">
+        <select id="fSort" aria-label="ترتيب">
+          <option value="new">الأحدث</option>
+          <option value="low">الأرخص</option>
+          <option value="high">الأغلى</option>
+          <option value="rate">الأعلى تقييماً</option>
+        </select>
+        <select id="fSize" aria-label="المقاس"><option value="">كل المقاسات</option></select>
+        <label class="price-f">لحد <input id="fMax" type="number" min="0" inputmode="numeric" placeholder="السعر"> <span class="cur"></span></label>
+        <label class="chk"><input id="fSale" type="checkbox"> عروض فقط</label>
+        <button class="link" id="fClear">مسح الفلاتر</button>
+      </div>
+    </div>
+    <p class="sample-note">المنتجات المعروضة أمثلة للتجربة بصور من Unsplash، بتقدر تبدّلها من لوحة التحكم.</p>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>
+      <p>ما في منتجات بتطابق البحث.</p>
+      <button class="btn" id="emptyClear">عرض كل المنتجات</button>
+    </div>
+  </section>
+
+  <section class="steps-sec" id="steps">
+    <div class="wrap">
+      <div class="sec-head rv"><h2 class="split">طلبك بثلاث خطوات</h2></div>
+      <div class="steps">
+        <div class="line" aria-hidden="true"><i id="stepLine"></i></div>
+        <div class="step rv"><div class="sic"><svg viewBox="0 0 24 24"><path d="M8 4l-4 3 2 4 2-1v10h8V10l2 1 2-4-4-3c-1 1.5-2.4 2-4 2s-3-.5-4-2z"/></svg></div><h3>اختار القطعة</h3><p>حدّد المقاس واللون والكمية اللي بدك ياها.</p></div>
+        <div class="step rv"><div class="sic"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></div><h3>ضيفها للسلة</h3><p>جمّع كل القطع اللي عجبتك بطلب واحد.</p></div>
+        <div class="step rv"><div class="sic"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></svg></div><h3>أرسل على واتساب</h3><p>بنجهّزلك رسالة فيها كل التفاصيل، بس اضغط إرسال.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<main id="favView" class="wrap view" hidden>
+  <div class="bar"><h2>المفضلة</h2><a href="#" class="link">رجوع للمتجر</a></div>
+  <div class="grid" id="favGrid"></div>
+  <div class="empty" id="favEmpty" hidden><p>لسا ما حفظت أي قطعة. اضغط على القلب بأي منتج عشان ترجعله بعدين.</p></div>
+</main>
+
+<main id="adminView" class="wrap view" hidden></main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <div>
+        <p>للطلبات والاستفسار على واتساب: <span id="footWa" dir="ltr"></span></p>
+      </div>
+      <a href="#admin" class="link">لوحة التحكم</a>
+    </div>
+    <div class="giant" id="footName" aria-hidden="true">Sayla</div>
+  </div>
+</footer>
+
+<dialog id="dlgProduct" class="dlg wide" data-lenis-prevent><div id="pdBody"></div></dialog>
+
+<dialog id="dlgCart" class="dlg side" data-lenis-prevent>
+  <div class="dlg-head"><h3 id="cartTitle">السلة</h3><button class="x" data-close aria-label="إغلاق">×</button></div>
+  <div id="cartStep1">
+    <div id="cartItems"></div>
+    <div class="cart-foot" id="cartFoot">
+      <div class="total"><span>المجموع</span><strong id="cartTotal"></strong></div>
+      <button class="btn full" id="toCheckout">إتمام الطلب</button>
+    </div>
+  </div>
+  <form id="cartStep2" hidden>
+    <p class="muted">عبّي معلوماتك وبنحوّلك لواتساب مع تفاصيل الطلب جاهزة.</p>
+    <label>الاسم الكامل<input id="coName" required autocomplete="name"></label>
+    <label>رقم الهاتف<input id="coPhone" required type="tel" autocomplete="tel" dir="ltr"></label>
+    <label>المدينة<input id="coCity" required autocomplete="address-level2"></label>
+    <label>العنوان بالتفصيل<input id="coAddr" required autocomplete="street-address"></label>
+    <label>ملاحظات (اختياري)<textarea id="coNotes" rows="2"></textarea></label>
+    <div class="total"><span>المجموع</span><strong id="coTotal"></strong></div>
+    <a class="btn wa full" id="coSend" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></svg>
+      إرسال الطلب عبر واتساب
+    </a>
+    <button type="button" class="link" id="coBack">رجوع للسلة</button>
+  </form>
+</dialog>
+
+<dialog id="dlgAuth" class="dlg" data-lenis-prevent>
+  <div class="dlg-head"><h3 id="authTitle">تسجيل الدخول</h3><button class="x" data-close aria-label="إغلاق">×</button></div>
+  <div id="authBox"></div>
+</dialog>
+
+<dialog id="dlgEdit" class="dlg wide" data-lenis-prevent><div id="editBody"></div></dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/data.js"></script>
+<script src="js/art.js"></script>
+<script src="js/db.js"></script>
+<script src="js/app.js"></script>
+<script src="js/admin.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script src="js/fx.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#coName,#coPhone,#coCity,#coAddr,#coNotes').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
