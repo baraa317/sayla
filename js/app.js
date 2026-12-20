@@ -318,6 +318,7 @@ window.APP = (() => {
 
   addEventListener('claude:export', e => e.detail.setRows('#grid', C.products.map(p => ({ 'المنتج': p.name, 'التصنيف': catName(p.cat), 'السعر': money(p.price), 'قبل الخصم': p.oldPrice ? money(p.oldPrice) : '', 'المقاسات': (p.sizes || []).join(', '), 'الألوان': (p.colors || []).map(c => c.name).join(', ') }))));
 
-  refresh(); setTimeout(route);
+  refresh();
+  if (document.readyState === 'loading') addEventListener('DOMContentLoaded', route); else setTimeout(route);
   return { refresh, esc, money, toast, pic, catName, rating };
 })();
