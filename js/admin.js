@@ -26,7 +26,7 @@ window.ADMIN = (() => {
       </form>`;
       $('admLogin').onsubmit = async e => {
         e.preventDefault();
-        if (await DB.hash($('admPass').value) === C.settings.adminHash) { authed = true; sessionStorageSet('st_admin', '1'); show(); }
+        if (await DB.hash($('admPass').value.trim()) === C.settings.adminHash) { authed = true; sessionStorageSet('st_admin', '1'); show(); }
         else $('admErr').textContent = 'كلمة المرور غلط';
       };
       return;
