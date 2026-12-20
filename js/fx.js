@@ -259,7 +259,7 @@ window.FX = (() => {
   // نبضة على عداد السلة لما يتغير
   ['cartCount', 'favCount'].forEach(id => {
     const el = $(id); let prev = el.textContent;
-    new MutationObserver(() => { if (el.textContent !== prev && +el.textContent > +prev) { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); } prev = el.textContent; }).observe(el, { childList: true });
+    new MutationObserver(() => { if (el.textContent !== prev && +el.textContent > +prev) { $('top').classList.remove('hide'); el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); } prev = el.textContent; }).observe(el, { childList: true });
   });
 
   return api;
